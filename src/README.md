@@ -6,6 +6,8 @@ A super simple website application that allows students to view and sign up for 
 
 - View all available extracurricular activities
 - Sign up for activities
+- See the school's white and lime-green colors, Octodex mascots, and animated
+  branch background (which respects reduced-motion settings)
 
 ## Development Guide
 
