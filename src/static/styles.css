@@ -1,25 +1,25 @@
 /* Color palette */
 :root {
   /* Primary colors */
-  --primary: #1a237e;
-  --primary-light: #534bae;
-  --primary-dark: #000051;
+  --primary: #356b14;
+  --primary-light: #4a801c;
+  --primary-dark: #284f10;
   --primary-text: #ffffff;
 
   /* Secondary colors */
-  --secondary: #ff6f00;
-  --secondary-light: #ffa040;
-  --secondary-dark: #c43e00;
-  --secondary-text: #ffffff;
+  --secondary: #b7ee65;
+  --secondary-light: #d7f7a8;
+  --secondary-dark: #92cf3f;
+  --secondary-text: #1c390a;
 
   /* Neutral colors */
-  --background: #f5f5f5;
+  --background: #f7fff0;
   --surface: #ffffff;
   --text-primary: #333333;
   --text-secondary: #666666;
-  --border: #e0e0e0;
-  --border-light: #f0f0f0;
-  --border-focus: #d0d0d0;
+  --border: #d7e8ca;
+  --border-light: #edf6e6;
+  --border-focus: #92cf3f;
 
   /* Feedback colors */
   --success: #2e7d32;
@@ -50,12 +50,53 @@ body {
   font-size: 0.9rem;
 }
 
+.branch-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: #8acb42;
+  opacity: 0.3;
+}
+
+.branch-lines {
+  fill: var(--background);
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.branch-lines path {
+  fill: none;
+  stroke-dasharray: 14 10;
+  animation: branches-flow 30s linear infinite;
+}
+
+@keyframes branches-flow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch-lines path {
+    animation: none;
+  }
+}
+
+header,
+main,
+footer {
+  position: relative;
+}
+
 header {
   text-align: center;
   padding: 12px 0;
   margin-bottom: 15px;
-  background-color: var(--primary);
-  color: var(--primary-text);
+  background-color: var(--surface);
+  color: var(--primary-dark);
+  border-top: 6px solid var(--secondary-dark);
   border-radius: 5px;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
   position: relative;
@@ -71,6 +112,23 @@ header h1 {
 
 header h2 {
   font-size: 1.2rem;
+}
+
+.school-motto {
+  margin-top: 4px;
+}
+
+.mascots {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.mascots img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
 }
 
 main {
@@ -195,8 +253,8 @@ section h3 {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: #e8eaf6;
-  color: #3949ab;
+  background: #e8f7d8;
+  color: var(--primary-dark);
   font-size: 0.65rem;
   font-weight: bold;
   padding: 2px 6px;
@@ -276,7 +334,7 @@ section h3 {
   width: 100%;
   font-weight: bold;
   border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(255, 111, 0, 0.2);
+  box-shadow: 0 2px 4px rgba(53, 107, 20, 0.2);
   transition: all 0.3s ease;
   display: flex;
   justify-content: center;
@@ -497,7 +555,7 @@ footer {
 .search-box input:focus {
   outline: none;
   border-color: var(--primary-light);
-  box-shadow: 0 0 0 2px rgba(83, 75, 174, 0.1);
+  box-shadow: 0 0 0 2px rgba(53, 107, 20, 0.2);
 }
 
 .search-box button {
@@ -619,6 +677,13 @@ footer {
   right: 15px;
 }
 
+@media (max-width: 767px) {
+  #user-controls {
+    position: static;
+    margin-top: 8px;
+  }
+}
+
 #user-status {
   display: flex;
   align-items: center;
@@ -639,7 +704,7 @@ footer {
   display: flex;
   align-items: center;
   gap: 5px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--primary);
   border-radius: 20px;
   padding: 4px 12px;
   font-size: 0.85rem;
@@ -647,7 +712,7 @@ footer {
 }
 
 .icon-button:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--primary-light);
 }
 
 .user-icon {
@@ -656,11 +721,11 @@ footer {
 
 #logout-button {
   padding: 3px 10px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--primary);
   font-size: 0.8rem;
   border-radius: 20px;
 }
 
 #logout-button:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--primary-light);
 }
